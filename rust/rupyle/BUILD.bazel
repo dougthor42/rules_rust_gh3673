@@ -1,0 +1,15 @@
+load("@rules_rust//rust:defs.bzl", "rust_shared_library", "rust_test")
+load("@rules_rust_pyo3//:defs.bzl", "pyo3_extension")
+
+# Alternate between each target type and run `bazel build //...`.
+# When rust_shared_library is used, no errors occur (though there are warnings).
+# When pyo3_extension is used, errors occur.
+rust_shared_library(
+# pyo3_extension(
+    name = "rupyle",
+    srcs = glob(["src/**/*.rs"]),
+    visibility = ["//rust:__subpackages__"],
+    deps = [
+        "@crates//:pyo3",
+    ],
+)

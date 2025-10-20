@@ -1,0 +1,16 @@
+constraint_setting(
+    name = "rust_linker",
+    default_constraint_value = "//:rust_unknown",
+)
+
+constraint_value(
+    name = "rust_musl",
+    constraint_setting = ":rust_linker",
+    visibility = ["//visibility:public"],
+)
+
+constraint_value(
+    name = "rust_unknown",
+    constraint_setting = ":rust_linker",
+    visibility = ["//visibility:public"],
+)

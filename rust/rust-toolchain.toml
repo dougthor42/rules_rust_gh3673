@@ -1,0 +1,20 @@
+[toolchain]
+# LINT.IfChange
+channel = "1.88.0" # !!! This must be manually synchronized with ./packaging/Dockerfile_rupyle_build
+# LINT.ThenChange(
+#   MODULE.bazel,
+#   rust/packaging/Dockerfile_rupyle_build
+# )
+components = [
+    "cargo",
+    "clippy",
+    "llvm-tools-preview",
+    "rust-analysis",
+    "rust-docs",
+    "rust-src",
+    "rust-std",
+    "rustc",
+    "rustfmt"
+]
+
+targets = [ "x86_64-unknown-linux-gnu" ]

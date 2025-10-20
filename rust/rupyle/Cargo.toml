@@ -1,0 +1,12 @@
+[package]
+name = "rupyle"
+version = "0.1.1"
+edition = "2024"
+authors = ["nobody"]
+
+[lib]
+name = "rupyle"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.25.1", features = ["extension-module", "num-complex", "serde"] }
